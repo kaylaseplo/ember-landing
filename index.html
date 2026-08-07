@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember — a quiet place to think between sessions</title>
+<meta name="description" content="Ember is a private space to think out loud between therapy sessions. It listens, remembers, and helps you notice what keeps coming up.">
+<style>
+  :root {
+    --bg: #16120f;
+    --bg-soft: #1d1815;
+    --text: #e8e0d8;
+    --muted: #a89a8c;
+    --faint: #7a6f64;
+    --ember: #e8853c;
+    --ember-soft: #c96b2e;
+    --line: #2e2620;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.7;
+    font-size: 1.06rem;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h1, h2 { font-weight: normal; }
+  h2 { font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--text); }
+  p { margin-bottom: 1rem; color: var(--muted); }
+  p:last-child { margin-bottom: 0; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 7rem 0 5rem;
+  }
+  .ember-glow {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ember);
+    margin: 0 auto 2.5rem;
+    box-shadow:
+      0 0 12px 4px rgba(232, 133, 60, 0.55),
+      0 0 40px 16px rgba(201, 107, 46, 0.25),
+      0 0 90px 40px rgba(201, 107, 46, 0.10);
+    animation: breathe 5s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.85; box-shadow:
+      0 0 12px 4px rgba(232, 133, 60, 0.55),
+      0 0 40px 16px rgba(201, 107, 46, 0.25),
+      0 0 90px 40px rgba(201, 107, 46, 0.10); }
+    50% { opacity: 1; box-shadow:
+      0 0 14px 5px rgba(232, 133, 60, 0.7),
+      0 0 50px 20px rgba(201, 107, 46, 0.32),
+      0 0 110px 50px rgba(201, 107, 46, 0.14); }
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+  }
+  .tagline {
+    font-style: italic;
+    color: var(--faint);
+    font-size: 1.1rem;
+  }
+  .hero-intro {
+    margin-top: 3rem;
+    text-align: left;
+  }
+
+  /* What it does */
+  .features { list-style: none; margin-top: 1rem; }
+  .features li {
+    margin-bottom: 1.4rem;
+    color: var(--muted);
+    padding-left: 1.4rem;
+    position: relative;
+  }
+  .features li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ember-soft);
+  }
+  .features strong {
+    color: var(--text);
+    font-weight: normal;
+    display: block;
+  }
+
+  /* Not a therapist */
+  .boundary {
+    background: var(--bg-soft);
+    border-left: 2px solid var(--ember-soft);
+    padding: 1.5rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Name */
+  .name-section p:first-of-type { color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem 4rem;
+    color: var(--faint);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 5rem 0 3.5rem; }
+    .hero h1 { font-size: 2.1rem; }
+    section { padding: 3.5rem 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <section class="hero">
+    <div class="ember-glow" aria-hidden="true"></div>
+    <h1>Ember</h1>
+    <p class="tagline">still warm. still going.</p>
+    <div class="hero-intro">
+      <p>A private space to think out loud between therapy sessions.</p>
+      <p>Therapy is an hour a week. The rest of your life happens in between. Ember is somewhere to put what comes up — the thought at 2am, the thing you almost said, the pattern you're starting to notice.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul class="features">
+      <li>
+        <strong>It listens.</strong>
+        You talk, or type. It asks questions that get underneath what you said, instead of past it.
+      </li>
+      <li>
+        <strong>It remembers.</strong>
+        Past conversations stay with it. You don't have to start from the beginning every time.
+      </li>
+      <li>
+        <strong>It notices.</strong>
+        Mood over time. Themes that keep coming back. The things you circle without quite landing on.
+      </li>
+      <li>
+        <strong>It helps you arrive prepared.</strong>
+        Before an appointment, Ember can put together a digest of everything since the last one — so the first ten minutes of your session aren't spent trying to remember your week.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What it isn't</h2>
+    <div class="boundary">
+      <p>Ember is not a therapist. It doesn't diagnose, it doesn't treat, and it isn't a replacement for professional care.</p>
+      <p>It's the space between sessions — not the session. If you're in crisis, please reach out to a professional or a crisis line. Ember is for the quieter work of noticing what's going on.</p>
+    </div>
+  </section>
+
+  <section class="name-section">
+    <h2>Why "Ember"</h2>
+    <p>An ember is what's left after a fire burns down. Not the blaze. Not the ash. The part that's still warm, still going.</p>
+    <p>It's also what you keep alive to start the next fire. The work you do between sessions is like that — small, quiet, and it carries you to the next one.</p>
+  </section>
+
+</main>
+<footer>
+  <p>Ember</p>
+</footer>
+</body>
+</html>
