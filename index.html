@@ -3,178 +3,706 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember — a quiet place to think between sessions</title>
-<meta name="description" content="Ember is a private space to think out loud between therapy sessions. It listens, remembers, and helps you notice what keeps coming up.">
+<title>Ember — a private place to think between therapy sessions</title>
+<meta name="description" content="Ember is a private place to think out loud between therapy sessions. It listens, remembers, notices patterns, and helps you walk into your next appointment knowing what you want to say.">
+<meta name="theme-color" content="#1A120E">
+<meta property="og:title" content="Ember — a private place to think between therapy sessions">
+<meta property="og:description" content="Therapy is an hour a week. The rest happens in between. Ember listens, remembers, and helps you prepare for your next session.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ember">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23FE7133'/%3E%3Cstop offset='55%25' stop-color='%23F75629'/%3E%3Cstop offset='100%25' stop-color='%23F75629' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FE7133'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #16120f;
-    --bg-soft: #1d1815;
-    --text: #e8e0d8;
-    --muted: #a89a8c;
-    --faint: #7a6f64;
-    --ember: #e8853c;
-    --ember-soft: #c96b2e;
-    --line: #2e2620;
+    --bg: #1A120E;
+    --bg-warm: #241A15;
+    --surface: #2E211A;
+    --rule-warm: rgba(247, 86, 41, .14);
+    --rule-neutral: #3D2B22;
+    --text: #F7EDE6;
+    --muted: #B79C8D;
+    --accent: #F75629;
+    --accent-bright: #FE7133;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: Georgia, 'Times New Roman', serif;
-    line-height: 1.7;
-    font-size: 1.06rem;
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  main { max-width: 640px; margin: 0 auto; padding: 0 1.5rem; }
-  section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
-  section:last-of-type { border-bottom: none; }
-  h1, h2 { font-weight: normal; }
-  h2 { font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--text); }
-  p { margin-bottom: 1rem; color: var(--muted); }
-  p:last-child { margin-bottom: 0; }
 
-  /* Hero */
-  .hero {
-    text-align: center;
-    padding: 7rem 0 5rem;
+  ::selection { background: rgba(247, 86, 41, .32); color: var(--text); }
+
+  a { color: var(--text); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
-  .ember-glow {
-    width: 14px;
-    height: 14px;
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  /* ---------- film grain ---------- */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+  }
+
+  /* ---------- ember mark ---------- */
+  .mark {
+    display: inline-block;
     border-radius: 50%;
-    background: var(--ember);
-    margin: 0 auto 2.5rem;
-    box-shadow:
-      0 0 12px 4px rgba(232, 133, 60, 0.55),
-      0 0 40px 16px rgba(201, 107, 46, 0.25),
-      0 0 90px 40px rgba(201, 107, 46, 0.10);
-    animation: breathe 5s ease-in-out infinite;
+    background: var(--accent-bright);
+    flex: none;
   }
-  @keyframes breathe {
-    0%, 100% { opacity: 0.85; box-shadow:
-      0 0 12px 4px rgba(232, 133, 60, 0.55),
-      0 0 40px 16px rgba(201, 107, 46, 0.25),
-      0 0 90px 40px rgba(201, 107, 46, 0.10); }
-    50% { opacity: 1; box-shadow:
-      0 0 14px 5px rgba(232, 133, 60, 0.7),
-      0 0 50px 20px rgba(201, 107, 46, 0.32),
-      0 0 110px 50px rgba(201, 107, 46, 0.14); }
+  .mark-sm {
+    width: 10px;
+    height: 10px;
+    box-shadow:
+      0 0 6px 1px rgba(254, 113, 51, .7),
+      0 0 16px 4px rgba(247, 86, 41, .3);
+  }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgba(26, 18, 14, .6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .35s ease;
+  }
+  .site-header.scrolled { border-bottom-color: var(--rule-warm); }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 21px;
+    letter-spacing: .01em;
+  }
+
+  /* ---------- section labels ---------- */
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--accent);
+  }
+  .label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    opacity: .7;
+  }
+
+  h1, h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.015em;
+  }
+  h2 { font-size: 40px; line-height: 1.15; }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    padding: 168px 0 128px;
+    background: var(--bg-warm);
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    top: -340px;
+    left: 8%;
+    width: 980px;
+    height: 980px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(254, 113, 51, .22) 0%,
+      rgba(247, 86, 41, .10) 32%,
+      rgba(247, 86, 41, .035) 55%,
+      transparent 72%);
+    pointer-events: none;
+  }
+  .hero-core {
+    position: absolute;
+    top: 96px;
+    left: calc(8% + 430px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow:
+      0 0 10px 3px rgba(254, 113, 51, .8),
+      0 0 34px 12px rgba(247, 86, 41, .35),
+      0 0 90px 38px rgba(247, 86, 41, .14);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-core { animation: emberPulse 9s ease-in-out infinite; }
+    @keyframes emberPulse {
+      0%, 100% { opacity: .88; }
+      50% { opacity: 1; }
+    }
+  }
+  .hero .wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 72px;
+    align-items: center;
   }
   .hero h1 {
-    font-size: 2.6rem;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.75rem;
+    font-size: 62px;
+    line-height: 1.08;
+    margin: 26px 0 28px;
+    max-width: 13em;
   }
-  .tagline {
-    font-style: italic;
-    color: var(--faint);
-    font-size: 1.1rem;
-  }
-  .hero-intro {
-    margin-top: 3rem;
-    text-align: left;
-  }
-
-  /* What it does */
-  .features { list-style: none; margin-top: 1rem; }
-  .features li {
-    margin-bottom: 1.4rem;
+  .hero-sub {
     color: var(--muted);
-    padding-left: 1.4rem;
-    position: relative;
+    max-width: 34em;
+    margin-bottom: 26px;
   }
-  .features li::before {
+  .hero-quiet {
+    font-size: 15px;
+    color: var(--muted);
+    opacity: .8;
+  }
+  .hero-quiet .sep { margin: 0 10px; opacity: .5; }
+
+  /* preview cards */
+  .previews {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .preview {
+    background: var(--surface);
+    border: 1px solid var(--rule-neutral);
+    border-top-color: rgba(254, 113, 51, .32);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 14px 34px -12px rgba(20, 8, 3, .6);
+    max-width: 340px;
+  }
+  .preview:nth-child(1) { align-self: flex-start; }
+  .preview:nth-child(2) { align-self: flex-end; }
+  .preview:nth-child(3) { align-self: flex-start; margin-left: 36px; }
+  .preview-kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .preview-body {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .preview svg.spark { display: block; width: 100%; height: 44px; margin-top: 4px; }
+
+  /* ---------- generic section ---------- */
+  section { position: relative; }
+  .section-head { max-width: 40em; }
+  .section-head h2 { margin: 22px 0 20px; }
+  .section-head p { color: var(--muted); }
+
+  /* ---------- the gap ---------- */
+  .gap-section { padding: 120px 0 104px; }
+  .gap-list {
+    list-style: none;
+    margin-top: 56px;
+    border-top: 1px solid var(--rule-warm);
+  }
+  .gap-list li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--rule-warm);
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.4;
+  }
+  .gap-list svg { flex: none; color: var(--accent); opacity: .85; }
+
+  /* ---------- what it does ---------- */
+  .does-section {
+    padding: 112px 0 120px;
+    background: linear-gradient(180deg, var(--bg) 0%, #181009 100%);
+  }
+  .does-grid {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--rule-neutral);
+    border-radius: 16px;
+    padding: 36px 40px;
+    box-shadow: 0 16px 40px -18px rgba(20, 8, 3, .55);
+  }
+  .feature.wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .feature-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .feature.wide .feature-title { margin-bottom: 0; }
+  .feature-title svg { color: var(--accent-bright); flex: none; }
+  .feature-title h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: -.01em; }
+  .feature p { color: var(--muted); font-size: 17px; }
+  .feature.wide { border-top-color: rgba(254, 113, 51, .26); }
+
+  /* ---------- is / isn't ---------- */
+  .clear-section { padding: 112px 0 96px; }
+  .clear-cols {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0 56px;
+  }
+  .clear-divider { background: var(--rule-warm); }
+  .clear-col h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+  .clear-col ul { list-style: none; }
+  .clear-col li {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    color: var(--muted);
+    padding: 10px 0;
+  }
+  .clear-col li::before {
     content: '';
-    position: absolute;
-    left: 0;
-    top: 0.65em;
+    flex: none;
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: var(--ember-soft);
-  }
-  .features strong {
-    color: var(--text);
-    font-weight: normal;
-    display: block;
+    background: var(--accent);
+    transform: translateY(-3px);
   }
 
-  /* Not a therapist */
-  .boundary {
-    background: var(--bg-soft);
-    border-left: 2px solid var(--ember-soft);
-    padding: 1.5rem 1.75rem;
-    margin-top: 0.5rem;
+  .crisis {
+    margin-top: 64px;
+    border: 1px solid var(--rule-neutral);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    background: var(--bg-warm);
+    padding: 24px 30px;
+    font-size: 17px;
   }
+  .crisis strong { font-weight: 600; }
 
-  /* Name */
-  .name-section p:first-of-type { color: var(--text); }
+  /* ---------- trust row ---------- */
+  .trust-section { padding: 0 0 96px; }
+  .trust-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--rule-warm);
+    border-bottom: 1px solid var(--rule-warm);
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 30px 28px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .trust-item + .trust-item { border-left: 1px solid var(--rule-warm); }
+  .trust-item svg { flex: none; color: var(--accent); }
 
-  footer {
+  /* ---------- the name ---------- */
+  .name-section {
+    position: relative;
+    padding: 200px 0 190px;
+    background: var(--bg-warm);
+    overflow: hidden;
     text-align: center;
-    padding: 3rem 1.5rem 4rem;
-    color: var(--faint);
-    font-size: 0.9rem;
+  }
+  .name-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(254, 113, 51, .10) 0%,
+      rgba(247, 86, 41, .04) 40%,
+      transparent 68%);
+    pointer-events: none;
+  }
+  .name-section .label { justify-content: center; }
+  .name-section .label::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    opacity: .7;
+  }
+  .name-quote {
+    position: relative;
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1.28;
+    letter-spacing: -.01em;
+    max-width: 21em;
+    margin: 44px auto 32px;
+  }
+  .name-quote em { font-style: normal; color: var(--accent-bright); }
+  .name-after {
+    position: relative;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
   }
 
-  @media (max-width: 480px) {
-    .hero { padding: 5rem 0 3.5rem; }
-    .hero h1 { font-size: 2.1rem; }
-    section { padding: 3.5rem 0; }
+  /* ---------- closing ---------- */
+  .closing-section {
+    padding: 150px 0 170px;
+    text-align: center;
+  }
+  .closing-section h2 { font-size: 34px; }
+  .closing-section p {
+    color: var(--muted);
+    max-width: 30em;
+    margin: 22px auto 0;
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer {
+    border-top: 1px solid var(--rule-warm);
+    padding: 44px 0 56px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .footer-brand .wordmark { font-size: 17px; }
+  .site-footer .push { margin-left: auto; }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 64px; }
+    .hero { padding: 132px 0 96px; }
+    .hero h1 { font-size: 44px; }
+    .hero-glow { left: -180px; top: -420px; opacity: .7; }
+    .hero-core { display: none; }
+    .previews { max-width: 400px; }
+    .feature.wide { grid-template-columns: 1fr; gap: 14px; }
+    .feature.wide .feature-title { margin-bottom: 0; }
+    .clear-cols { grid-template-columns: 1fr; gap: 48px; }
+    .clear-divider { display: none; }
+    .trust-row { grid-template-columns: 1fr; }
+    .trust-item + .trust-item { border-left: none; border-top: 1px solid var(--rule-warm); }
+    .name-quote { font-size: 30px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .does-grid { grid-template-columns: 1fr; }
+    .feature { padding: 28px 26px; }
+    .preview:nth-child(2) { align-self: flex-start; margin-left: 28px; }
+    .preview:nth-child(3) { margin-left: 0; }
+    .gap-list li { font-size: 18px; }
+    .gap-section, .clear-section { padding: 88px 0 72px; }
+    .does-section { padding: 88px 0 88px; }
+    .name-section { padding: 130px 0 120px; }
+    .name-quote { font-size: 26px; }
+    .closing-section { padding: 100px 0 120px; }
   }
 </style>
 </head>
 <body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <span class="mark mark-sm" aria-hidden="true"></span>
+    <span class="wordmark">Ember</span>
+  </div>
+</header>
+
 <main>
 
+  <!-- HERO -->
   <section class="hero">
-    <div class="ember-glow" aria-hidden="true"></div>
-    <h1>Ember</h1>
-    <p class="tagline">still warm. still going.</p>
-    <div class="hero-intro">
-      <p>A private space to think out loud between therapy sessions.</p>
-      <p>Therapy is an hour a week. The rest of your life happens in between. Ember is somewhere to put what comes up — the thought at 2am, the thing you almost said, the pattern you're starting to notice.</p>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-core" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <p class="label">For the days between sessions</p>
+        <h1>Therapy is an hour a week. The rest happens in&nbsp;between.</h1>
+        <p class="hero-sub">Ember is a private place to think out loud between sessions. It listens, asks the question underneath, remembers what you told it, and helps you walk into your next appointment knowing what you actually want to say.</p>
+        <p class="hero-quiet">Private by default<span class="sep">·</span>Not a therapist</p>
+      </div>
+      <div class="previews" aria-label="Product previews">
+        <div class="preview reveal">
+          <p class="preview-kicker">Tuesday, 11:40pm</p>
+          <p class="preview-body">You’ve mentioned the quiet three times this week.</p>
+        </div>
+        <div class="preview reveal">
+          <p class="preview-kicker">Mood over 30 days</p>
+          <svg class="spark" viewBox="0 0 280 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 30 C 16 26, 26 34, 40 32 S 66 20, 80 24 S 104 36, 120 30 S 146 12, 162 16 S 186 26, 202 20 S 228 8, 244 12 S 268 10, 278 6"
+              stroke="#FE7133" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="278" cy="6" r="3" fill="#FE7133"/>
+          </svg>
+        </div>
+        <div class="preview reveal">
+          <p class="preview-kicker">Before your session</p>
+          <p class="preview-body">Six conversations, one page.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>What it does</h2>
-    <ul class="features">
-      <li>
-        <strong>It listens.</strong>
-        You talk, or type. It asks questions that get underneath what you said, instead of past it.
-      </li>
-      <li>
-        <strong>It remembers.</strong>
-        Past conversations stay with it. You don't have to start from the beginning every time.
-      </li>
-      <li>
-        <strong>It notices.</strong>
-        Mood over time. Themes that keep coming back. The things you circle without quite landing on.
-      </li>
-      <li>
-        <strong>It helps you arrive prepared.</strong>
-        Before an appointment, Ember can put together a digest of everything since the last one — so the first ten minutes of your session aren't spent trying to remember your week.
-      </li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>What it isn't</h2>
-    <div class="boundary">
-      <p>Ember is not a therapist. It doesn't diagnose, it doesn't treat, and it isn't a replacement for professional care.</p>
-      <p>It's the space between sessions — not the session. If you're in crisis, please reach out to a professional or a crisis line. Ember is for the quieter work of noticing what's going on.</p>
+  <!-- THE GAP -->
+  <section class="gap-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">The gap</p>
+        <h2>The hard part rarely happens during the appointment.</h2>
+        <p>Most of what you go through lands in the space between sessions — and by the time you’re back in the room, it’s blurred into a vague sense that the week was rough.</p>
+      </div>
+      <ul class="gap-list reveal">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          The thought that shows up at 2am, when there’s nobody to tell
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Trying to remember on Thursday what actually happened on Monday
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 6 2 9-4s6 2 9-4"/></svg>
+          Patterns you’re too close to notice from inside them
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.8"/><path d="M12 17.2v.01"/></svg>
+          Walking into a session unsure where to even start
+        </li>
+      </ul>
     </div>
   </section>
 
+  <!-- WHAT IT DOES -->
+  <section class="does-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">What it does</p>
+        <h2>Built for the space between</h2>
+      </div>
+      <div class="does-grid">
+        <div class="feature wide reveal">
+          <div class="feature-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-2.9-.35-4.1-1L3 20l1.3-4.2A8.1 8.1 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5z"/></svg>
+            <h3>It listens, and asks</h3>
+          </div>
+          <p>Ember doesn’t just reflect your words back. It asks what’s underneath: what that brings up, when it started, what the hardest part actually is.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+            <h3>It remembers</h3>
+          </div>
+          <p>Every conversation is saved and carried forward. You’re not re-explaining your life each time you open it.</p>
+        </div>
+        <div class="feature reveal">
+          <div class="feature-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <h3>It notices patterns</h3>
+          </div>
+          <p>Themes that recur across weeks are hard to see from inside them. Ember surfaces what keeps coming back.</p>
+        </div>
+        <div class="feature wide reveal">
+          <div class="feature-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            <h3>It prepares you</h3>
+          </div>
+          <p>Before an appointment, Ember pulls everything since your last session into one page: what came up, what shifted, and what might be worth raising.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IS / ISN'T -->
+  <section class="clear-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="label">Being clear</p>
+        <h2>Ember is not a therapist</h2>
+      </div>
+      <div class="clear-cols reveal">
+        <div class="clear-col">
+          <h3>What Ember is</h3>
+          <ul>
+            <li>A place to think out loud, any hour</li>
+            <li>A record of what you’ve been carrying</li>
+            <li>Preparation for the work you’re already doing</li>
+          </ul>
+        </div>
+        <div class="clear-divider" aria-hidden="true"></div>
+        <div class="clear-col isnt">
+          <h3>What Ember isn’t</h3>
+          <ul>
+            <li>A replacement for professional care</li>
+            <li>A diagnosis, a treatment, or clinical advice</li>
+            <li>Something that knows you the way a person who has sat with you for months does</li>
+          </ul>
+        </div>
+      </div>
+      <div class="crisis reveal">
+        If you’re in crisis, please contact a crisis line or emergency services. <strong>In the US, you can call or text 988.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST ROW -->
+  <section class="trust-section">
+    <div class="wrap">
+      <div class="trust-row reveal">
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Your entries are private to your account
+        </div>
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>
+          No ads, ever
+        </div>
+        <div class="trust-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.4 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.1 3 5.5l7 6.5z"/></svg>
+          Built by someone who needed it, between their own appointments
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE NAME -->
   <section class="name-section">
-    <h2>Why "Ember"</h2>
-    <p>An ember is what's left after a fire burns down. Not the blaze. Not the ash. The part that's still warm, still going.</p>
-    <p>It's also what you keep alive to start the next fire. The work you do between sessions is like that — small, quiet, and it carries you to the next one.</p>
+    <div class="name-glow" aria-hidden="true"></div>
+    <div class="wrap reveal">
+      <p class="label">Why Ember</p>
+      <blockquote class="name-quote">
+        An ember is what’s left after the fire burns down. Not the blaze. Not ash. The part that’s <em>still warm</em>, and still going.
+      </blockquote>
+      <p class="name-after">It’s also what you keep alive to start the next fire.</p>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing-section">
+    <div class="wrap reveal">
+      <h2>Ember isn’t open yet.</h2>
+      <p>It’s being built quietly, and used by its maker before anyone else. When it opens, it will open slowly.</p>
+    </div>
   </section>
 
 </main>
-<footer>
-  <p>Ember</p>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="footer-brand">
+      <span class="mark mark-sm" aria-hidden="true"></span>
+      <span class="wordmark">Ember</span>
+    </span>
+    <span>In crisis? In the US, call or text 988.</span>
+    <span class="push">© 2026 Ember</span>
+  </div>
 </footer>
+
+<script>
+  (function () {
+    var header = document.getElementById('siteHeader');
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+
 </body>
 </html>
